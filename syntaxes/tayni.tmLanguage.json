@@ -1,0 +1,125 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "TAYNI",
+  "scopeName": "source.tayni",
+  "fileTypes": ["tayni"],
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#nodes" },
+    { "include": "#operators" },
+    { "include": "#capabilities" },
+    { "include": "#flow" },
+    { "include": "#references" }
+  ],
+  "repository": {
+    "comments": {
+      "name": "comment.line.double-dash.tayni",
+      "match": "--.*$"
+    },
+    "strings": {
+      "name": "string.quoted.double.tayni",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.tayni",
+          "match": "\\\\."
+        }
+      ]
+    },
+    "numbers": {
+      "name": "constant.numeric.tayni",
+      "match": "-?\\b\\d+(\\.\\d+)?\\b"
+    },
+    "nodes": {
+      "name": "variable.other.node.tayni",
+      "match": "\\.[a-zA-Z_][a-zA-Z0-9_]*(?=\\s*:)"
+    },
+    "references": {
+      "name": "variable.other.reference.tayni",
+      "match": "\\.[a-zA-Z_][a-zA-Z0-9_]*"
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.arithmetic.tayni",
+          "match": "\\b(ADD|SUB|MUL|DIV|MOD|NEG)\\b"
+        },
+        {
+          "name": "keyword.operator.comparison.tayni",
+          "match": "\\b(EQ|NE|LT|GT|LE|GE)\\b"
+        },
+        {
+          "name": "keyword.operator.logic.tayni",
+          "match": "\\b(AND|OR|NOT)\\b"
+        },
+        {
+          "name": "keyword.operator.memory.tayni",
+          "match": "\\b(ALC|FRE|PUT|GET|CPY|SLN)\\b"
+        },
+        {
+          "name": "keyword.operator.io.tayni",
+          "match": "\\b(PRT|INP|ERR|FOP|FRD|FWR|FCL)\\b"
+        },
+        {
+          "name": "keyword.operator.network.tayni",
+          "match": "\\b(TCP|UDP|BND|LST|ACC|XMT|RCV|CLS)\\b"
+        },
+        {
+          "name": "keyword.operator.control.tayni",
+          "match": "\\b(IFZ|JMP|FSM|CHR|TRN)\\b"
+        },
+        {
+          "name": "keyword.operator.contract.tayni",
+          "match": "\\b(CONTRACT|GUARANTEE|LIMIT|SANDBOX|PROVIDES|NEGOTIATE|BIND|DEFCAP|EXTCAP|COMPOSE)\\b"
+        },
+        {
+          "name": "keyword.operator.test.tayni",
+          "match": "\\b(PROPERTY|GENTESTS|VERIFY)\\b"
+        },
+        {
+          "name": "keyword.operator.cache.tayni",
+          "match": "\\b(HASH|CACHE_GET|CACHE_PUT|CACHE_VERIFY|CACHE_INVALIDATE)\\b"
+        },
+        {
+          "name": "keyword.operator.sen.tayni",
+          "match": "\\b(DISCOVER|CAPABILITY_INFO|CAPABILITY_COST|PUBLISH|CAPABILITY_AVAILABLE|CAPABILITY_VERSION|CAPABILITY_DEPS)\\b"
+        }
+      ]
+    },
+    "capabilities": {
+      "patterns": [
+        {
+          "name": "keyword.control.requires.tayni",
+          "match": "\\bREQUIRES\\b"
+        },
+        {
+          "name": "support.function.http.tayni",
+          "match": "\\bHTTP\\.(LISTEN|ACCEPT|RESPOND|METHOD|PATH|BODY|GET|POST)\\b"
+        },
+        {
+          "name": "support.function.sql.tayni",
+          "match": "\\bSQL\\.(CONNECT|QUERY|EXEC|NEXT|GET|CLOSE)\\b"
+        },
+        {
+          "name": "support.function.json.tayni",
+          "match": "\\bJSON\\.(PARSE|ENCODE|GET|SET)\\b"
+        }
+      ]
+    },
+    "flow": {
+      "patterns": [
+        {
+          "name": "keyword.operator.flow.cyclic.tayni",
+          "match": ">>"
+        },
+        {
+          "name": "keyword.operator.flow.tayni",
+          "match": ">"
+        }
+      ]
+    }
+  }
+}

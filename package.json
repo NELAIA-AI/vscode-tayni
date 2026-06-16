@@ -1,0 +1,52 @@
+{
+  "name": "tayni",
+  "displayName": "TAYNI",
+  "description": "Syntax highlighting for TAYNI - A graph-based language for AI code generation",
+  "version": "0.1.0",
+  "publisher": "Nelaia",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "tayni",
+    "ai",
+    "compiler",
+    "graph-based",
+    "native",
+    "tiny-binaries"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NELAIA-AI/tayni"
+  },
+  "homepage": "https://github.com/NELAIA-AI/tayni",
+  "bugs": {
+    "url": "https://github.com/NELAIA-AI/tayni/issues"
+  },
+  "license": "MIT",
+  "contributes": {
+    "languages": [
+      {
+        "id": "tayni",
+        "aliases": [
+          "TAYNI",
+          "tayni"
+        ],
+        "extensions": [
+          ".tayni"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "tayni",
+        "scopeName": "source.tayni",
+        "path": "./syntaxes/tayni.tmLanguage.json"
+      }
+    ]
+  }
+}
